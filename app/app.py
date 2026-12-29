@@ -65,10 +65,10 @@ def load_models():
 
 @st.cache_data
 def load_data():
-    df = pd.read_csv(DATA / "creditcard.csv")
+    df = pd.read_csv(DATA / "data/demo_evaluation.csv")
     missing = [c for c in FEATURES + ["Class"] if c not in df]
     if missing:
-        raise ValueError(f"creditcard.csv is missing columns: {', '.join(missing)}")
+        raise ValueError(f"demo_evaluation.csv is missing columns: {', '.join(missing)}")
     return df.drop_duplicates()  # same as models/train_model.py
 
 
